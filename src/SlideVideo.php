@@ -15,7 +15,7 @@ class SlideVideo extends Slide implements SlideInterface
         parent::__construct($values);
 
         foreach ($this->slide_video_sources as $source) {
-            $this->videos[] = new Timber\Image($source['video']);
+            $this->videos[] = Timber\Timber::get_attachment($source['video']);
         }
     }
 

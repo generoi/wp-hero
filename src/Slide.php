@@ -18,7 +18,7 @@ abstract class Slide extends Timber\Core implements Timber\CoreInterface
     /**
      * @param array $values ACF field contents for a `hero_slide` item.
      */
-    public function __construct(array $values = null)
+    public function __construct(?array $values = null)
     {
         $this->import(array_merge($this->get_defaults(), $values));
 
