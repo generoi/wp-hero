@@ -3,7 +3,6 @@
 namespace GeneroWP\Hero;
 
 use Timber;
-use TimberExtended;
 
 class SlideImage extends Slide implements SlideInterface
 {
@@ -18,11 +17,7 @@ class SlideImage extends Slide implements SlideInterface
     {
         parent::__construct($values);
 
-        if ($this->ImageClass === 'Timber\Image') {
-            $this->ImageClass = TimberExtended::get_object_class('image', null, $this);
-        }
-
-        $this->image = new $this->ImageClass($this->slide_image);
+        $this->image = Timber\Timber::get_image($this->slide_image);
         $this->tojpg = apply_filters('wp-hero/slide/tojpg', true);
     }
 
@@ -35,13 +30,17 @@ class SlideImage extends Slide implements SlideInterface
     /** @inheritdoc */
     public function render_media()
     {
+        if (!$this->image) {
+            return '';
+        }
+
         $breakpoints = $this->get_breakpoint();
         $crop = $this->force_crop ? 'default' : false;
 
         $sources = $css = [];
         foreach ($breakpoints as $breakpoint => $data) {
             $size = $data['size'];
-            $image = new $this->ImageClass($this->image);
+            $image = clone $this->image;
 
             if ($data['min-width'] === '0px' || $data['min-width'] === '0') {
                 // Mobile should always be cropped as it's otherwise too short.

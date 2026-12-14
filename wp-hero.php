@@ -204,8 +204,8 @@ class Plugin
         if (!wp_attachment_is_image($post_id)) {
             return;
         }
-        $attachment = new Timber\Image($post_id);
-        if ($attachment->file_loc) {
+        $attachment = Timber\Timber::get_image($post_id);
+        if ($attachment && $attachment->file_loc) {
             $parts = pathinfo($attachment->file_loc);
             $dirname = $parts['dirname'];
             $ext = $parts['extension'];
@@ -223,8 +223,6 @@ class Plugin
     {
         foreach ([
             'advanced-custom-fields-pro/acf.php' => 'Advanced Custom Fields PRO',
-            'timber-library/timber.php' => 'Timber Library',
-            'wp-timber-extended/wp-timber-extended.php' => 'WP Timber Extended',
         ] as $plugin => $name) {
             if (!is_plugin_active($plugin) && current_user_can('activate_plugins')) {
                 wp_die(sprintf(

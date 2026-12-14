@@ -46,10 +46,10 @@ class Hero extends Timber\Core implements Timber\CoreInterface
     public function slides()
     {
         if (isset($this->object->term_id)) {
-            $this->object = new Timber\Term($this->object);
+            $this->object = Timber\Timber::get_term($this->object);
             $this->object_type = 'term';
         } elseif (isset($this->object->post_type)) {
-            $this->object = new Timber\Post($this->object);
+            $this->object = Timber\Timber::get_post($this->object);
             $this->object_type = 'post';
         } else {
             return [];
